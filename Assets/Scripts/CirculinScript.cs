@@ -10,6 +10,8 @@ public class CirculinScript : MonoBehaviour
     [SerializeField]  float s0y;
     [SerializeField] float v0x;
     [SerializeField] float v0y;
+    [SerializeField] float velocity;
+    [SerializeField] float angle;
     [SerializeField] float ax;
     [SerializeField] float ay;
     [Range(0f, 10.0f)] 
@@ -29,9 +31,9 @@ public class CirculinScript : MonoBehaviour
         //Posición inicial en Y
         s0y = transform.position.y;
         //Velocidad inicial en el eje X, circulin corre
-        v0x = 5.0f; //m/s
+        v0x = velocity * Mathf.Cos(angle * Mathf.Deg2Rad); //m/s
         //Velocidad inicial en el eje Y nula, aún está tocando el suelo (por suerte)
-        v0y = 0.0f;
+        v0y = velocity * Mathf.Sin(angle * Mathf.Deg2Rad); ;
         //Tiempo inicial
         t = 0.0f;
     }
@@ -40,7 +42,7 @@ public class CirculinScript : MonoBehaviour
     void Update()
     {
         if (push) { 
-            //t = Time.deltaTime + t;
+            t = Time.deltaTime + t;
 
             //Calcular nuevas posiciones, solamente eso :)
             float sx = mru(t);
