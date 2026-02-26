@@ -31,9 +31,9 @@ public class CirculinScript : MonoBehaviour
         //Posición inicial en Y
         s0y = transform.position.y;
         //Velocidad inicial en el eje X, circulin corre
-        v0x = velocity * Mathf.Cos(angle * Mathf.Deg2Rad); //m/s
+        v0x =  velocity * Mathf.Cos(angle * Mathf.Deg2Rad); //m/s
         //Velocidad inicial en el eje Y nula, aún está tocando el suelo (por suerte)
-        v0y = velocity * Mathf.Sin(angle * Mathf.Deg2Rad); ;
+        v0y =  velocity * Mathf.Sin(angle * Mathf.Deg2Rad); ;
         //Tiempo inicial
         t = 0.0f;
     }
